@@ -23,7 +23,8 @@ q_table = np.zeros((*[len(b) for b in bins], n_actions))
 alpha = 0.1
 gamma = 0.99
 epsilon = 1.0
-episodes = 20000
+# episodes = 20000
+episodes = 1000000
 
 for ep in range(episodes):
     obs, _ = env.reset()
@@ -47,7 +48,7 @@ for ep in range(episodes):
     epsilon *= 0.995
 
     if ep % 1000 == 0:
-        print(f"ep {ep}")
+        print(f"ep {ep}/{episodes} ({ep/episodes * 100}%)")
 
 # Save
 with open("cartpole_qtable.pkl", "wb") as f:
